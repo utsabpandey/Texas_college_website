@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Student Testimonials | Texas International College{% endblock %}
+{% block extra_css %}
+<style>
+  .testimonial-page .page-title { color: #0f172a; margin-bottom: 0.35rem; }
+  .testimonial-page .page-sub { color: #64748b; margin-bottom: 2rem; }
+  .star-rating { font-size: 1.75rem; margin: 0.5rem 0; }
+  .star { cursor: pointer; color: #e2e8f0; }
+  .testimonial-block { background: #f8fafc; padding: 2rem; border-radius: 12px; margin-bottom: 1.5rem; border-left: 4px solid #d97706; }
+  .testimonial-block .quote { font-style: italic; color: #334155; line-height: 1.7; margin-bottom: 1rem; }
+  .testimonial-block .name { font-weight: 700; color: #0f172a; }
+  .testimonial-block .role { font-size: 0.9rem; color: #64748b; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container">
+  <h1 class="page-title">Student Testimonials</h1>
+  <p class="page-sub">What students and alumni say about Texas International College and Texas Education Network.</p>
+
+  <div class="dash-card">
+    <h2>Leave your testimonial</h2>
+    <div class="star-rating" id="starRating"><span class="star" data-value="1">★</span><span class="star" data-value="2">★</span><span class="star" data-value="3">★</span><span class="star" data-value="4">★</span><span class="star" data-value="5">★</span></div>
+    <textarea id="reviewText" placeholder="Share your experience at Texas International College..." style="width:100%; min-height:100px; padding:0.75rem; margin:0.5rem 0; border:1px solid #e2e8f0; border-radius:8px;"></textarea>
+    <button type="button" class="btn btn-primary btn-sm" id="submitBtn">Submit</button>
+  </div>
+
+  <h2 style="color:#0f172a; margin-top:2rem;">Student Testimonials</h2>
+  <div id="commentsSection">
+    <div class="testimonial-block">
+      <p class="quote">Texas International College provided me the best environment for pursuing my career. I have no regrets joining Texas because it enhanced my capabilities in even much better way than I imagined. I am very happy to be a part of this beautiful place.</p>
+      <p class="name">Manish Karki</p>
+      <p class="role">Student</p>
+    </div>
+    <div class="testimonial-block">
+      <p class="quote">For me, nothing compares to the environment provided by Texas Education Network; totally perfect. I will forever be proud to introduce myself as a part of this college.</p>
+      <p class="name">Subarna Karki</p>
+      <p class="role">Full Scholarship MBBS, Patan Hospital</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+(function(){
+  var stars = document.querySelectorAll('.star');
+  var rating = 0;
+  stars.forEach(function(s){ s.addEventListener('click', function(){ rating = parseInt(this.getAttribute('data-value'),10); stars.forEach(function(x){ x.style.color = x.getAttribute('data-value') <= rating ? '#d97706' : '#e2e8f0'; }); }); });
+  document.getElementById('submitBtn').addEventListener('click', function(){
+    var text = document.getElementById('reviewText').value.trim();
+    if (!rating || !text) { alert('Please select a rating and write your review.'); return; }
+    var div = document.createElement('div'); div.className = 'testimonial-block';
+    var starStr = ''; for(var i=1;i<=5;i++) starStr += i<=rating ? '★' : '☆';
+    div.innerHTML = '<p class="quote"><strong>'+starStr+'</strong> '+text.replace(/</g,'&lt;')+'</p><p class="name">— Just now</p>';
+    document.getElementById('commentsSection').insertBefore(div, document.getElementById('commentsSection').firstChild);
+    document.getElementById('reviewText').value = ''; rating = 0; stars.forEach(function(s){ s.style.color = '#e2e8f0'; });
+  });
+})();
+</script>
+{% endblock %}

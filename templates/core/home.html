@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Texas International College – Top IT College in Kathmandu, Nepal{% endblock %}
+{% block extra_css %}
+<style>
+  .hero { background-color: #0f172a; background-image: url('{% static "images/hero.jpg" %}'); background-size: cover; background-position: center; background-repeat: no-repeat; color: white; text-align: center; padding: 5rem 2rem; min-height: 320px; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+  .hero-inner { background: rgba(15,23,42,0.88); padding: 2rem 2.5rem; border-radius: 12px; max-width: 740px; }
+  .hero-badge { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.9; margin: 0 0 0.5rem; }
+  .hero h1 { font-size: 2rem; margin: 0 0 0.5rem; font-weight: 700; }
+  .hero .sub { font-size: 1.05rem; opacity: 0.95; line-height: 1.5; }
+  .welcome-msg { max-width: 800px; margin: 2rem auto; padding: 2rem; text-align: center; }
+  .welcome-msg h2 { color: #0f172a; margin-bottom: 1rem; }
+  .welcome-msg p { color: #64748b; line-height: 1.7; }
+  .welcome-msg .by { margin-top: 1rem; font-weight: 600; color: #0f172a; }
+  .section-title { text-align: center; color: #0f172a; font-size: 1.75rem; margin-bottom: 1.5rem; }
+  .programs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; max-width: 900px; margin: 0 auto 3rem; padding: 0 1rem; }
+  .program-card { background: white; border-radius: 12px; padding: 1.5rem; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.07); border: 1px solid #e2e8f0; text-decoration: none; color: #0f172a; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s; }
+  .program-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+  .why-texas { background: #f1f5f9; padding: 3rem 2rem; }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; max-width: 1000px; margin: 0 auto; }
+  .why-card { background: white; padding: 1.35rem; border-radius: 12px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+  .why-card strong { display: block; color: #0f172a; margin-bottom: 0.35rem; font-size: 0.95rem; }
+  .why-card span { font-size: 0.875rem; color: #64748b; line-height: 1.4; }
+  .notices { padding: 3rem 2rem; max-width: 900px; margin: 0 auto; }
+  .notices-list { margin-top: 1rem; }
+  .notice-item { background: white; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem; border-left: 4px solid #d97706; box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+  .notice-item .date { font-size: 0.85rem; color: #d97706; font-weight: 600; }
+  .notice-item h3 { margin: 0.35rem 0; font-size: 1.05rem; color: #0f172a; }
+  .notice-item p { margin: 0; font-size: 0.9rem; color: #64748b; }
+  .notice-item a { color: #d97706; font-weight: 600; font-size: 0.9rem; }
+  .testimonials { background: #f8fafc; padding: 3rem 2rem; }
+  .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+  .testimonial-card { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  .testimonial-card .quote { font-style: italic; color: #334155; margin-bottom: 1rem; line-height: 1.6; }
+  .testimonial-card .name { font-weight: 700; color: #0f172a; }
+  .testimonial-card .role { font-size: 0.85rem; color: #64748b; }
+  .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+  .cta-row a { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; text-decoration: none; }
+  .cta-row .btn-primary { background: #d97706; color: white; }
+  .cta-row .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.8); }
+  .cta-row .btn-outline:hover { background: rgba(255,255,255,0.1); }
+</style>
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-badge">Texas Int'l Education Network · Since 2009</p>
+    <h1>Welcome to Texas International College</h1>
+    <p class="sub">Top IT & Management College in Kathmandu, Nepal — Excellence in BSc. CSIT, BCA, BBM, BSW, BBS & MBS</p>
+    <div class="cta-row">
+      <a href="{% url 'contact:contact' %}?apply=1" class="btn-primary">Apply Online</a>
+      <a href="{% url 'core:about' %}" class="btn-outline">About Us</a>
+      <a href="{% url 'contact:contact' %}" class="btn-outline">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<section class="welcome-msg">
+  <h2>Welcome Message</h2>
+  <p>We are excited to welcome the students to our academy. Our goal is to support all students academically and socially. We will make every effort to graduate the students and make them professionally sound, to compete in the increasingly competitive world in which they will live and work. We encourage all students to be responsible citizens, self-reliant and to set high goals for themselves as they reach for their dreams. So to complete this goal we welcome you to Texas International College, Mitrapark, Kathmandu.</p>
+  <p class="by">— Mr. Bheshraj Pokhrel, Executive Chairman</p>
+</section>
+
+<section class="section-title">University Programs</section>
+<section class="programs-grid">
+  <a href="{% url 'core:about' %}#programs" class="program-card">BSc. CSIT</a>
+  <a href="{% url 'core:about' %}#programs" class="program-card">BCA</a>
+  <a href="{% url 'core:about' %}#programs" class="program-card">BBM</a>
+  <a href="{% url 'core:about' %}#programs" class="program-card">BSW</a>
+  <a href="{% url 'core:about' %}#programs" class="program-card">BBS</a>
+  <a href="{% url 'core:about' %}#programs" class="program-card">MBS</a>
+</section>
+
+<section class="why-texas">
+  <h2 class="section-title">Why Texas?</h2>
+  <div class="why-grid">
+    <div class="why-card"><strong>Excellent IT Ambiance</strong><span>Modern labs and learning environment</span></div>
+    <div class="why-card"><strong>Standard Computer Labs</strong><span>Industry-standard equipment</span></div>
+    <div class="why-card"><strong>Industry Expert Faculty</strong><span>Experienced professionals</span></div>
+    <div class="why-card"><strong>Career Grooming</strong><span>Placement support and training</span></div>
+    <div class="why-card"><strong>Updated Curriculum</strong><span>Comprehensive and current</span></div>
+    <div class="why-card"><strong>Commitment to Excellence</strong><span>Quality education since 2009</span></div>
+  </div>
+</section>
+
+<section class="notices">
+  <h2 class="section-title">Notices</h2>
+  <div class="notices-list">
+    {% for a in announcements|slice:":4" %}
+    <div class="notice-item">
+      <span class="date">{{ a.date }}</span>
+      <h3>{{ a.title }}</h3>
+      <p>{{ a.body|truncatewords:20 }}</p>
+      <a href="{% url 'announcements:list' %}">Read More</a>
+    </div>
+    {% empty %}
+    <div class="notice-item">
+      <span class="date">10 August</span>
+      <h3>Free CMAT & CSIT entrance preparation classes</h3>
+      <p>Prepare with us and start on a journey of academic achievement and personal growth. With our dedicated faculty, comprehensive curriculum, and student-centric approach, we provide all FREE CMAT & CSIT entrance preparation classes. See you at Texas International College.</p>
+      <a href="{% url 'announcements:list' %}">Read More</a>
+    </div>
+    {% endfor %}
+  </div>
+  <p style="text-align:center;"><a href="{% url 'announcements:list' %}" class="btn btn-primary btn-sm">View all notices</a></p>
+</section>
+
+<section class="testimonials">
+  <h2 class="section-title">Student Testimonials</h2>
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <p class="quote">Texas International College provided me the best environment for pursuing my career. I have no regrets joining Texas because it enhanced my capabilities in an even much better way than I imagined. I am very happy to be a part of this beautiful place.</p>
+      <p class="name">Manish Karki</p>
+      <p class="role">Student</p>
+    </div>
+    <div class="testimonial-card">
+      <p class="quote">For me, nothing compares to the environment provided by Texas Education Network; totally perfect. I will forever be proud to introduce myself as a part of this college.</p>
+      <p class="name">Subarna Karki</p>
+      <p class="role">Full Scholarship MBBS, Patan Hospital</p>
+    </div>
+  </div>
+  <p style="text-align:center; margin-top:1rem;"><a href="{% url 'core:reviews' %}">More testimonials</a></p>
+</section>
+
+<section class="authentic-cta" style="background:#0f172a; color:white; text-align:center; padding:2.5rem 2rem;">
+  <h2 style="margin:0 0 0.5rem; font-size:1.25rem;">Ready to join Texas?</h2>
+  <p style="margin:0 0 1rem; opacity:0.9; font-size:0.95rem;">Apply online, enquire about scholarships, or visit us at Mitrapark, Chabahil.</p>
+  <a href="{% url 'contact:contact' %}?apply=1" class="btn btn-primary">Apply Online</a>
+  <a href="{% url 'core:location' %}" class="btn btn-secondary" style="margin-left:0.5rem; color:white; border:1px solid rgba(255,255,255,0.5);">Visit / Location</a>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}About Us | Texas International College – Kathmandu, Nepal{% endblock %}
+{% block content %}
+<section class="about-intro">
+  <h1>About Texas International College</h1>
+  <p class="lead">Texas International College (Texas Int'l Education Network) has been serving students with quality education in Management and IT since 2009. We are located at Mitrapark, Chabahil, Kathmandu — offering excellent IT ambiance, standard computer labs, industry-expert faculty, and career grooming to make you professionally sound.</p>
+  <p class="lead">Our zestful Texas team continues to be fully committed to its institutional vision and applies itself most diligently for manifesting the mission of the setup. Our graduates achieve top placements with scholarships here in Nepal as well as abroad.</p>
+</section>
+
+<section id="programs" class="about-section">
+  <h2>Our Campus & Gallery</h2>
+  <p class="section-desc">Texas College of Management and IT — Mitrapark, Kathmandu.</p>
+  <div class="campus-gallery">
+    <div class="gallery-item"><img src="{% static 'images/campus1.jpg' %}" alt="Texas International College Campus, Mitrapark" onerror="this.src='https://placehold.co/600x300/1e293b/d97706?text=Texas+Campus'; this.onerror=null;"></div>
+    <div class="gallery-item"><img src="{% static 'images/campus2.jpg' %}" alt="Computer Labs, Texas College" onerror="this.src='https://placehold.co/600x300/1e293b/d97706?text=Computer+Labs'; this.onerror=null;"></div>
+    <div class="gallery-item"><img src="{% static 'images/campus3.jpg' %}" alt="Faculty and Students" onerror="this.src='https://placehold.co/600x300/1e293b/d97706?text=Faculty'; this.onerror=null;"></div>
+  </div>
+</section>
+
+<section id="programs-faculties" class="about-section alt">
+  <h2>University Programs</h2>
+  <p class="section-desc">Programs offered at Texas International College, affiliated with TU and recognized by the University Grants Commission.</p>
+  <div class="programs-cards">
+    <div class="prog-card"><span class="prog-icon">💻</span><h3>BSc. CSIT</h3><p>BSc Computer Science & Information Technology — advanced computing, networking, and software development.</p></div>
+    <div class="prog-card"><span class="prog-icon">📚</span><h3>BCA</h3><p>Bachelor of Computer Application — programming, software development, and IT systems.</p></div>
+    <div class="prog-card"><span class="prog-icon">📊</span><h3>BBM</h3><p>Bachelor of Business Management — management and business studies.</p></div>
+    <div class="prog-card"><span class="prog-icon">👥</span><h3>BSW</h3><p>Bachelor of Social Work — social work and community development.</p></div>
+    <div class="prog-card"><span class="prog-icon">📋</span><h3>BBS</h3><p>Bachelor of Business Studies — business and administration.</p></div>
+    <div class="prog-card"><span class="prog-icon">🎓</span><h3>MBS</h3><p>Master of Business Studies — postgraduate program in management.</p></div>
+  </div>
+</section>
+
+<section id="scholarship" class="about-section">
+  <h2>Scholarship</h2>
+  <p class="section-desc">Texas International College offers merit-based and need-based scholarships. Contact us or apply online to enquire about eligibility and current scholarship schemes.</p>
+  <p><a href="{% url 'contact:contact' %}?apply=1" class="btn btn-primary">Apply Online / Enquire</a></p>
+</section>
+
+<section id="admissions" class="about-section alt">
+  <h2>Apply Online</h2>
+  <p class="section-desc">Submit your application online. Our admissions team will get back to you with the next steps.</p>
+  <a href="{% url 'contact:contact' %}?apply=1" class="btn btn-primary">Apply Online</a>
+</section>
+
+<section class="about-section">
+  <h2>News & Media</h2>
+  <p class="section-desc">Notices, announcements, and events at Texas International College.</p>
+  <p><a href="{% url 'announcements:list' %}">View all notices and announcements →</a></p>
+</section>
+{% endblock %}

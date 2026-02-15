@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Search announcements{% endblock %}
+{% block content %}
+<div class="container">
+  <h1>Search announcements</h1>
+  <form method="get" class="search-wrap">
+    <input type="text" name="search" placeholder="Search..." value="{{ search_query }}">
+    <button type="submit" class="btn btn-primary btn-sm">Search</button>
+  </form>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Title</th><th>Excerpt</th></tr></thead>
+      <tbody>
+        {% for a in announcements %}
+        <tr><td>{{ a.date }}</td><td>{{ a.title }}</td><td>{{ a.body|truncatewords:15 }}</td></tr>
+        {% empty %}
+        <tr><td colspan="3">No announcements found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

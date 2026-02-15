@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Login | Texas International College{% endblock %}
+{% block content %}
+<div class="form-card">
+  <h1>Log in</h1>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+      <label for="id_username">Email or username</label>
+      <input type="text" name="username" id="id_username" required placeholder="Your email" style="width:100%; padding:0.6rem; border:1px solid #e2e8f0; border-radius:8px;">
+    </div>
+    <div class="form-group">
+      <label for="id_password">Password</label>
+      <input type="password" name="password" id="id_password" required style="width:100%; padding:0.6rem; border:1px solid #e2e8f0; border-radius:8px;">
+    </div>
+    {% if form.non_field_errors %}<ul class="errorlist">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Log in</button>
+  </form>
+  <p class="form-footer">No account? <a href="{% url 'accounts:register' %}">Register</a></p>
+</div>
+{% endblock %}

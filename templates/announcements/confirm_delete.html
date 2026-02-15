@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Delete announcement | Texas International College{% endblock %}
+{% block content %}
+<div class="form-card" style="max-width:500px;">
+  <h1>Delete announcement?</h1>
+  <p>Are you sure you want to delete "{{ announcement.title }}"?</p>
+  <form method="post" action="">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a href="{% url 'announcements:list' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}
